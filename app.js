@@ -1,12 +1,11 @@
-
 /****************************************************
- * AUTO MONEY - FRONTEND APPLICATION
- * Frontend: GitHub Pages
- * Backend: Google Apps Script
- * Login: LINE LIFF + Student ID Binding
+- AUTO MONEY - FRONTEND APPLICATION
+- Frontend: GitHub Pages
+- Backend: Google Apps Script
+- Login: LINE LIFF + Student ID Binding
  *
- * เปลี่ยนเฉพาะระบบเลือกนักศึกษาเป็นระบบผูก LINE
- * ระบบ PromptPay / QR / Slip / Payment คงเดิม
+- เปลี่ยนเฉพาะระบบเลือกนักศึกษาเป็นระบบผูก LINE
+- ระบบ PromptPay / QR / Slip / Payment คงเดิม
  ****************************************************/
 
 
@@ -98,16 +97,28 @@ window.addEventListener('DOMContentLoaded', async function() {
 // ==================================================
 
 function showLoading(message) {
+  const text = message || 'กำลังโหลดข้อมูล...';
+
+  const splashStatus = document.getElementById('splashStatus');
+  if (splashStatus) {
+    splashStatus.textContent = text;
+  }
+
   const loadingEl = document.getElementById('loading');
 
   if (loadingEl) {
-    loadingEl.textContent = message || 'กำลังโหลดข้อมูล...';
+    loadingEl.textContent = text;
     loadingEl.classList.remove('hidden');
   }
 }
 
 
 function hideLoading() {
+  const splash = document.getElementById('splashScreen');
+  if (splash) {
+    splash.classList.add('fade-out');
+  }
+
   const loadingEl = document.getElementById('loading');
 
   if (loadingEl) {
@@ -117,6 +128,11 @@ function hideLoading() {
 
 
 function showError(message) {
+  const splash = document.getElementById('splashScreen');
+  if (splash) {
+    splash.classList.add('fade-out');
+  }
+
   const loadingEl = document.getElementById('loading');
 
   if (loadingEl) {
